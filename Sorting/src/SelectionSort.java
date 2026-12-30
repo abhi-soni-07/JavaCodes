@@ -1,21 +1,31 @@
+import java.util.Arrays;
+
 public class SelectionSort {
     public static void main(String args[]) {
-        int a[] = {8, 3, 5, 42, 4, 24};
-        sort(a);
-        for(int n:a)
-            System.out.print(n+" ");
+        int arr[]={3,1,5,2,4};
+        selection(arr);
+        System.out.println(Arrays.toString(arr));
     }
-    public static void sort(int a[]){
-        for(int i=0;i<a.length;i++){
-            int index=i;
-            for(int j=i+1;j<a.length;j++){
-                if(a[index]>a[j]) index=j;
-            }
-            if(i!=index) {
-                int temp = a[i];
-                a[i] = a[index];
-                a[index] = temp;
+    static void selection(int arr[]){
+        for(int i=0;i<arr.length;i++){
+            int last=arr.length-i-1;
+            int maxIndex=getMaxIndex(arr,0,last);
+            swap(arr,maxIndex,last);
+        }
+    }
+    static void swap(int arr[],int first,int second){
+        int temp=arr[first];
+        arr[first]=arr[second];
+        arr[second]=temp;
+    }
+
+    private static int getMaxIndex(int[] arr, int start, int end) {
+        int max=start;
+        for(int i=start;i<=end;i++){
+            if(arr[max]<arr[i]){
+                max=i;
             }
         }
+        return max;
     }
 }

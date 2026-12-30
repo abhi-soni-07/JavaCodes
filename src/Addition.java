@@ -4,13 +4,12 @@ import java.util.Scanner;
 public class Addition {
     public static void main(String[] args)
     {
-        Scanner sc=new Scanner(System.in);
-        System.out.println("Enter value of a and b");
-        int a= sc.nextInt();
-        int b= sc.nextInt();
-        int c= a+b;
-        System.out.println("Addition of a and b is = "+c);
-
+      int a=10,b=20;
+      System.out.println("Addition of "+a+" and "+b+" = " +add(a,b));
+    }
+    static int add(int a, int b){
+        int sum=a+b;
+        return sum;
     }
 
 }
